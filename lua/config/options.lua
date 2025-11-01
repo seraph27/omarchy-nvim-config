@@ -34,3 +34,6 @@ vim.diagnostic.config({
   underline = true,
   update_in_insert = false,
 })
+
+-- Disable autoformatting globally
+vim.g.autoformat = false
