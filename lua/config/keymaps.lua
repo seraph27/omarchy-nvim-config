@@ -9,6 +9,9 @@ map("n", "<leader>r", ":CompetiTest run<CR>", { desc = "CompetiTest Run" })
 map("n", "<leader>a", ":CompetiTest add_testcase<CR>", { desc = "CompetiTest Add testcase" })
 map("n", "<leader>e", ":CompetiTest edit_testcase<CR>", { desc = "CompetiTest Edit testcase" })
 
+-- Neo-tree file explorer
+map("n", "<leader>\\", ":Neotree toggle<CR>", { desc = "Toggle file explorer" })
+
 -- Select all
 map("n", "<C-a>", "ggVG", { desc = "Select all" })
 
