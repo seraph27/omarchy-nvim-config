@@ -9,11 +9,18 @@ map("n", "<leader>r", ":CompetiTest run<CR>", { desc = "CompetiTest Run" })
 map("n", "<leader>a", ":CompetiTest add_testcase<CR>", { desc = "CompetiTest Add testcase" })
 map("n", "<leader>e", ":CompetiTest edit_testcase<CR>", { desc = "CompetiTest Edit testcase" })
 
--- Neo-tree file explorer
-map("n", "<leader>\\", ":Neotree toggle<CR>", { desc = "Toggle file explorer" })
+-- Neo-tree file explorer (just \ to toggle)
+map("n", "\\", ":Neotree toggle<CR>", { desc = "Toggle file explorer" })
 
--- Select all
+-- Save with Ctrl+S
+map("n", "<C-s>", "<cmd>w<CR>", { desc = "Save file" })
+map("i", "<C-s>", "<Esc><cmd>w<CR>", { desc = "Save file" })
+map("v", "<C-s>", "<Esc><cmd>w<CR>", { desc = "Save file" })
+
+-- Select all with Ctrl+A (works in terminal)
 map("n", "<C-a>", "ggVG", { desc = "Select all" })
+map("v", "<C-a>", "ggVG", { desc = "Select all" })
+map("i", "<C-a>", "<Esc>ggVG", { desc = "Select all" })
 
 -- Barbar buffer navigation
 local opts = { noremap = true, silent = true }

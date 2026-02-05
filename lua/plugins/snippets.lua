@@ -1,5 +1,6 @@
 -- Custom snippets for competitive programming
 return {
+  -- LuaSnip with custom snippets
   {
     "L3MON4D3/LuaSnip",
     dependencies = {
@@ -8,10 +9,13 @@ return {
     config = function()
       local luasnip = require("luasnip")
 
+      -- Load friendly-snippets first
+      require("luasnip.loaders.from_vscode").lazy_load()
+
       -- Load custom competitive programming snippets
       require("luasnip.loaders.from_vscode").lazy_load({
         paths = {
-          vim.fn.expand("~") .. "/Documents/competitve-programming/lib/snippets",
+          vim.fn.expand("~") .. "/Documents/GitHub/competitve-programming/lib/snippets",
         },
       })
 
@@ -20,10 +24,17 @@ return {
         history = true,
         updateevents = "TextChanged,TextChangedI",
       })
-
-      -- Load friendly-snippets
-      require("luasnip.loaders.from_vscode").lazy_load()
     end,
+  },
+  -- Configure blink.cmp to use LuaSnip
+  {
+    "saghen/blink.cmp",
+    opts = {
+      snippets = { preset = "luasnip" },
+      sources = {
+        default = { "lsp", "path", "snippets", "buffer" },
+      },
+    },
   },
 }
 
