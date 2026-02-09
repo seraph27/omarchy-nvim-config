@@ -50,6 +50,23 @@ return {
             },
           },
         },
+        -- Rust Language Server (rust-analyzer)
+        rust_analyzer = {
+          cmd = { "/Users/seraph/.cargo/bin/rust-analyzer" },
+          settings = {
+            ["rust-analyzer"] = {
+              checkOnSave = { command = "clippy" },
+              cargo = {
+                allFeatures = true,
+                buildScripts = { enable = true },
+                -- Use full path to cargo
+                path = "/Users/seraph/.cargo/bin/cargo",
+              },
+              procMacro = { enable = true },
+              inlayHints = { enable = false },
+            },
+          },
+        },
       },
     },
   },

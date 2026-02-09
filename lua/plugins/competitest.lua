@@ -29,12 +29,12 @@ return {
       show_rnu = false,
       normal_mode_mappings = {
         switch_window = { "<C-h>", "<C-l>", "<C-i>" },
-        save_and_close = "<C-s>",
+        save_and_close = {  "<leader>s" },
         cancel = { "q", "Q" },
       },
       insert_mode_mappings = {
         switch_window = { "<C-h>", "<C-l>", "<C-i>" },
-        save_and_close = "<C-s>",
+        save_and_close = { "<C-w>", "<C-]>" },
         cancel = "<C-q>",
       },
     },
@@ -124,11 +124,16 @@ return {
           "./$(FNAME)",
         },
       },
+      rust = {
+        exec = "/Users/seraph/.cargo/bin/rustc",
+        args = { "-o", "$(FNOEXT)", "$(FNAME)" },
+      },
     },
     running_directory = ".",
     run_command = {
       cpp = { exec = "./a" },
       python = { exec = "python3", args = { "$(FNAME)" } },
+      rust = { exec = "./$(FNOEXT)" },
     },
     multiple_testing = -1,
     maximum_time = tonumber("$(TIMELIM)"),
@@ -145,6 +150,7 @@ return {
     template_file = {
       cpp = "~/Documents/GitHub/competitve-programming/templates/mintemplate.cpp",
       py = "~/Documents/GitHub/competitve-programming/templates/py_template.py",
+      rs = "~/Documents/GitHub/competitve-programming/templates/rust_template.rs",
     },
     evaluate_template_modifiers = true,
     date_format = "%c",
