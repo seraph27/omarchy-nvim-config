@@ -1,12 +1,21 @@
--- Rust support for Neovim
+-- Rust support: customizes the LazyVim Rust extra (rustaceanvim)
 return {
-  -- rust.vim for syntax highlighting and basic Rust support
   {
-    "rust-lang/rust.vim",
-    ft = "rust",
-    init = function()
-      -- Don't auto-format on save (we handle this manually)
-      vim.g.rustfmt_autosave = 0
-    end,
+    "mrcjkb/rustaceanvim",
+    opts = {
+      server = {
+        default_settings = {
+          ["rust-analyzer"] = {
+            checkOnSave = { command = "clippy" },
+            cargo = {
+              allFeatures = true,
+              buildScripts = { enable = true },
+            },
+            procMacro = { enable = true },
+            inlayHints = { enable = false },
+          },
+        },
+      },
+    },
   },
 }
